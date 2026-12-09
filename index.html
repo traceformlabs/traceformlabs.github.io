@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#050608"><base target="_top">
+<title>Traceform — Python lab records</title>
+<style>
+:root{font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:#191b1b;background:#f8f9f7;font-size:15px;--ink:#202322;--muted:#6d7470;--line:#dfe3df;--accent:#225b46}*{box-sizing:border-box}body{margin:0;min-height:100vh}button,input{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:inherit}header{height:74px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1030px)/2));background:#fcfdfa}.brand{display:flex;align-items:center;gap:10px;font-weight:720;letter-spacing:-.5px;font-size:19px}.mark{width:32px;height:32px;border-radius:9px;background:var(--ink);color:white;display:grid;place-items:center}.tag{font-size:12px;color:var(--muted)}main{max-width:550px;margin:64px auto 40px;padding:0 20px}.eyebrow{display:flex;align-items:center;gap:7px;color:var(--accent);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.dot{width:7px;height:7px;border-radius:50%;background:#4d9c70}h1{font-size:clamp(35px,7vw,48px);line-height:1.08;letter-spacing:-2.4px;margin:14px 0 12px;font-weight:670}p{color:var(--muted);line-height:1.6;margin:0}.intro{font-size:15px;max-width:470px;margin-bottom:16px}.beta-status{display:flex;align-items:center;gap:8px;width:fit-content;margin:0 0 24px;padding:7px 11px;border:1px solid #e3d9bf;border-radius:7px;background:#faf7ef;color:#755a2c;font-size:12px;font-weight:650}.beta-dot{width:7px;height:7px;border-radius:50%;background:#a98138}.processing-note{font-size:12px;margin-top:-9px;margin-bottom:17px;line-height:1.5}.panel{border:1px solid var(--line);border-radius:18px;padding:24px;background:white;box-shadow:0 6px 24px #263b2a06}label.field{display:block;font-size:13px;font-weight:650;margin-bottom:9px}.field-wrap{margin-top:22px}.drop{width:100%;min-height:142px;border:1px dashed #b7c2b8;border-radius:12px;background:#fafcf9;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:18px;text-align:center;color:var(--ink);transition:.15s}.drop:hover,.drop.over{border-color:var(--accent);background:#eef6ef}.drop svg{margin-bottom:3px;color:var(--accent)}.drop strong{font-size:14px}.drop small,.hint{font-size:12px;color:var(--muted)}.hint{display:block;margin-top:7px;line-height:1.45}.filelist{display:grid;gap:7px;margin-top:10px}.file{display:flex;gap:9px;align-items:center;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:13px}.file .filename{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.file small{color:var(--muted)}.remove{border:0;background:none;color:var(--muted);font-size:20px;line-height:1;padding:2px 5px}.remove:hover{color:#a22727}input[type=text],input[type=email]{width:100%;padding:12px 13px;border:1px solid #d9dfd9;border-radius:9px;background:white;color:var(--ink);outline:none;font-size:14px}input:focus,.drop:focus-visible,button:focus-visible{outline:2px solid #589277;outline-offset:2px}#directory{font-family:ui-monospace,Consolas,monospace;font-size:12px}.consent{display:flex;align-items:flex-start;gap:9px;margin:22px 0 17px;color:var(--muted);font-size:12px;line-height:1.5}.consent input{accent-color:var(--accent);margin:3px 0 0;flex:none}.submit{width:100%;background:#212924;color:white;border:0;padding:14px 16px;border-radius:10px;font-weight:650;display:flex;align-items:center;justify-content:center;gap:12px}.submit:hover:not(:disabled){background:#35483b}.error{color:#a23b31;background:#fff3f1;border-radius:8px;padding:10px;font-size:13px;margin:12px 0;white-space:pre-wrap}.preview{background:#f0f2ed;border:1px solid var(--line);border-radius:9px;padding:10px 13px;margin-bottom:12px;color:var(--muted);font-size:12px}.success{text-align:center;padding:15px 0}.success .mark{background:#e8f3e9;color:var(--accent);margin:0 auto 15px;width:48px;height:48px;border-radius:50%}.success h2{letter-spacing:-.7px;margin:0 0 10px}.ticket{font-family:monospace;background:#f3f5f2;border-radius:9px;padding:12px;margin:18px 0;color:var(--ink);overflow-wrap:anywhere}.secondary{border:1px solid var(--line);background:white;padding:10px 15px;border-radius:8px;color:var(--ink)}[hidden]{display:none!important}@media(max-width:550px){header{height:62px;padding:0 20px}main{margin-top:36px}.panel{padding:18px}h1{letter-spacing:-1.8px}}
+
+/* Afterlight integration: exact field geometry and palette, isolated from all controls. */
+:root{color-scheme:dark;background:#050608;color:#f1f2ef;--ink:#f1f2ef;--muted:#aeb6b5;--line:#343b3d;--accent:#b9d8c8}
+html{min-height:100%;background:#050608}body{isolation:isolate;min-height:100vh;overflow-x:hidden;background:transparent}
+#traceform-field{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:-2;pointer-events:none;user-select:none}
+header{position:relative;background:rgba(7,9,11,.86);border-bottom:1px solid rgba(190,205,200,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.brand{color:#f5f6f1}.brand .mark{background:#e4e9e2;color:#121719}.tag{color:#b4bcb8}
+main{position:relative;margin-top:58px;margin-bottom:48px}
+.eyebrow{color:#c1ddce;text-shadow:0 1px 12px #000}.dot{background:#9ac4ad;box-shadow:0 0 12px #9ac4ad55}
+h1{color:#f4f5ef;text-shadow:0 2px 18px #000c;font-weight:670}.intro{color:#e0e5e1;text-shadow:0 1px 4px #000,0 0 14px #000}
+.beta-status{color:#e4c995;background:rgba(24,22,17,.94);border-color:#685638}.beta-dot{background:#d4b176}
+.panel{background:rgba(12,16,18,.94);border:1px solid #444c4c;border-radius:18px;box-shadow:0 18px 70px #0009,0 1px 0 #ffffff09 inset;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.field{color:#e7ebe7}.drop{background:#141a1c;border-color:#586663;color:#edf2ed}.drop:hover,.drop.over{background:#202f2b;border-color:#b5dbbf}.drop svg{color:#b9d8c8}
+.file{background:#12191b;border-color:#343e3d}.file>span:first-child{color:#b9d8c8!important}.remove:hover{color:#ff9e95}
+input[type=text],input[type=email]{background:#101517;border-color:#3c4748;color:#edf2ed}input::placeholder{color:#87918f;opacity:1}
+input:focus,.drop:focus-visible,button:focus-visible{outline-color:#b9d8c8}.consent input{accent-color:#b9d8c8}
+.submit{background:#dce7de;color:#131d17}.submit:hover:not(:disabled){background:#f1f5ed}.submit:disabled{opacity:.58}
+.error{color:#ffd0cb;background:#321e20;border:1px solid #704247}.preview{background:#1b2425;border-color:#3d4b4d;color:#c8d1ce}
+.success .mark{background:#263d33;color:#c3e7ce}.ticket{background:#192325;color:#e5eee8}.secondary{background:#182122;border-color:#4a5757;color:#e7eee7}
+@media(max-width:550px){main{margin-top:36px;margin-bottom:32px}.panel{background:rgba(12,16,18,.96)}header{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+
+</style>
+</head>
+<body>
+<canvas id="traceform-field" aria-hidden="true"></canvas>
+<header><div class="brand"><span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 7 5 5-5 5M13 17h6"/></svg></span>Traceform</div><span class="tag">RSET · S4 CSE</span></header>
+<main><div class="eyebrow"><span class="dot"></span>Python for Engineers</div><h1>Less screenshots.<br>More coding.</h1><p class="intro">Submit your Python programs. Get neatly formatted code and generated execution-record images in one ZIP, delivered by email.</p>
+<div class="beta-status" role="status"><span class="beta-dot" aria-hidden="true"></span>Beta - Under Development</div>
+<div class="preview" id="preview" hidden>Local preview — submissions are disabled until this page is deployed with its Google Apps Script backend.</div>
+<section class="panel" aria-label="Submit programs">
+<form id="form">
+<label class="field" for="files">01 / Python files</label>
+<input type="file" id="files" accept=".py" multiple hidden>
+<button type="button" class="drop" id="drop" aria-label="Choose Python files"><svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg><strong>Drop your .py files here</strong><small>or click to browse · up to 12 files</small></button>
+<div id="filelist" class="filelist" aria-live="polite"></div>
+<div class="field-wrap"><label class="field" for="directory">02 / Terminal directory</label><input type="text" id="directory" maxlength="240" required placeholder="C:\Users\student\Desktop\Your Name\Day 2" spellcheck="false" autocomplete="off"><span class="hint">Copy the folder path shown in your terminal, without the PS or &gt;.</span></div>
+<div class="field-wrap"><label class="field" for="email">03 / Delivery email</label><input type="email" id="email" maxlength="254" placeholder="you@rajagiri.edu.in" required autocomplete="email"><span class="hint">Your completed ZIP will be sent here.</span></div>
+<label class="consent"><input id="consent" type="checkbox" required><span>I agree that the operator may store my files, use algorithms to process them, and email my results. I will not submit passwords, private data or someone else's code.</span></label>
+<p class="processing-note">Files are processed manually using ChatGPT.</p>
+<div id="error" class="error" role="alert" hidden></div>
+<button type="submit" class="submit" id="submit">Submit request <span aria-hidden="true">→</span></button>
+</form>
+<div class="success" id="success" hidden><div class="mark">✓</div><h2>You're in the queue.</h2><p>We've received your files. Your ZIP will be emailed once it has been prepared.</p><div class="ticket" id="ticket"></div><button class="secondary" id="again" type="button">Submit another request</button></div>
+</section>
+</main>
+<script>
+(()=>{'use strict';const $=id=>document.getElementById(id),files=$('files'),drop=$('drop'),form=$('form'),submit=$('submit'),error=$('error');const live=typeof google!=='undefined'&&google.script&&google.script.run;let selected=[],busy=false;const MAX=12,MAX_FILE=65536,MAX_TOTAL=524288; $('preview').hidden=!!live;
+function fail(msg){error.textContent=msg;error.hidden=!msg;}function render(){const list=$('filelist');list.replaceChildren();selected.forEach((f,i)=>{const row=document.createElement('div');row.className='file';const icon=document.createElement('span');icon.textContent='↳';icon.style.color='#225b46';const name=document.createElement('span');name.className='filename';name.textContent=f.name;const size=document.createElement('small');size.textContent=(f.size/1024).toFixed(1)+' KB';const b=document.createElement('button');b.type='button';b.className='remove';b.textContent='×';b.setAttribute('aria-label','Remove '+f.name);b.disabled=busy;b.onclick=()=>{if(!busy){selected.splice(i,1);render();fail('');}};row.append(icon,name,size,b);list.append(row);});}
+function add(incoming){if(busy)return;fail('');let next=selected.slice();for(const f of incoming){if(!/^[\w .()-]+\.py$/i.test(f.name)||f.name.length>100){fail('Only .py files with standard filenames are accepted.');return;}if(!f.size||f.size>MAX_FILE){fail(f.name+' must be between 1 byte and 64 KB.');return;}if(next.some(x=>x.name.toLowerCase()===f.name.toLowerCase()))continue;next.push(f);}if(next.length>MAX||next.reduce((s,f)=>s+f.size,0)>MAX_TOTAL){fail('Choose up to 12 files, with a total size of 512 KB or less.');return;}selected=next;render();}
+drop.onclick=()=>files.click();files.onchange=()=>{add(files.files);files.value='';};for(const e of ['dragenter','dragover'])drop.addEventListener(e,event=>{event.preventDefault();if(!busy)drop.classList.add('over');});for(const e of ['dragleave','drop'])drop.addEventListener(e,event=>{event.preventDefault();drop.classList.remove('over');});drop.addEventListener('drop',e=>add(e.dataTransfer.files));window.addEventListener('dragover',e=>e.preventDefault());window.addEventListener('drop',e=>e.preventDefault());
+function lock(on){busy=on;submit.disabled=on;drop.disabled=on;for(const id of ['directory','email','consent'])$(id).disabled=on;submit.textContent=on?'Submitting…':'Submit request →';render();}
+function read(f){return new Promise((resolve,reject)=>{const r=new FileReader();r.onerror=()=>reject(new Error('Could not read '+f.name));r.onload=()=>resolve({name:f.name,data:String(r.result).split(',')[1]});r.readAsDataURL(f);});}
+form.onsubmit=async e=>{e.preventDefault();if(busy)return;fail('');if(!selected.length){fail('Add at least one Python file.');return;}if(!live){fail('This is a local preview. Deploy the backend to receive real requests.');return;}const directory=$('directory').value.trim(),email=$('email').value.trim(),consent=$('consent').checked;lock(true);try{const data=await Promise.all(selected.map(read));google.script.run.withSuccessHandler(result=>{lock(false);if(!result||!result.ok){fail(result&&result.error||'Submission failed. Try again.');return;} $('ticket').textContent='Request ID: '+result.id;form.hidden=true;$('success').hidden=false;}).withFailureHandler(()=>{lock(false);fail('Could not confirm submission. Check your connection before retrying.');}).submitRequest({directory,email,consent,files:data});}catch(e){lock(false);fail(e.message||'Could not prepare files.');}};
+$('again').onclick=()=>{selected=[];render();fail('');form.hidden=false;$('success').hidden=true;$('consent').checked=false;};})();
+</script>
+<script>
+(()=>{
+const canvas=document.getElementById('traceform-field'), ctx=canvas.getContext('2d',{alpha:false});
+if(!ctx)return;
+let w=1,h=1,d=1,base=1,active=false,seen=false,px=0,py=0,tx=0,ty=0,power=0, last=0, pulses=[],grain;
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let reduce=motion.matches, raf=0, lastDraw=0;
+const coarse=matchMedia('(pointer: coarse)').matches;
+function schedule(){if(!raf&&!document.hidden)raf=requestAnimationFrame(frame);}
+function resize(){
+ w=innerWidth;h=innerHeight;d=Math.min(devicePixelRatio||1,1.75);base=Math.min(w,h);canvas.width=Math.round(w*d);canvas.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);
+ if(!seen){px=tx=w*.5;py=ty=h*.5;}else{px=tx=Math.max(0,Math.min(w,tx));py=ty=Math.max(0,Math.min(h,ty));}
+ grain=document.createElement('canvas');grain.width=grain.height=192;let g=grain.getContext('2d'),a=g.createImageData(192,192),seed=73;for(let i=0;i<a.data.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;let v=seed>>>24;a.data[i]=a.data[i+1]=a.data[i+2]=v;a.data[i+3]=12;}g.putImageData(a,0,0);
+}
+addEventListener('resize',()=>{resize();schedule();},{passive:true});resize();
+// Observe the page instead of intercepting events: the form remains fully interactive.
+function move(e){if(reduce)return;tx=e.clientX;ty=e.clientY;seen=active=true;}
+window.addEventListener('pointermove',move,{passive:true});
+window.addEventListener('pointerdown',e=>{if(reduce)return;move(e);pulses.push({x:tx,y:ty,t:performance.now()});if(pulses.length>6)pulses.shift();},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>active=false,{passive:true});
+window.addEventListener('pointercancel',()=>active=false,{passive:true});
+window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')active=false;},{passive:true});
+window.addEventListener('blur',()=>active=false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelAnimationFrame(raf);raf=0;active=false;}else{last=0;lastDraw=0;schedule();}});
+motion.addEventListener?.('change',e=>{reduce=e.matches;active=false;pulses=[];if(reduce){power=0;px=tx=w*.5;py=ty=h*.5;}schedule();});
+function point(x,y,t,ms){
+ let u=(x-w*.5)/base,v=(y-h*.5)/base;
+ // Three overlapping long-wavelength folds create an asymmetric, continuous surface.
+ let Y=y+base*(.12*Math.sin(u*3.0+v*2.8+t*.17)+.082*Math.sin(u*6.1-v*3.8-t*.12)+.034*Math.cos(u*12+v*5+t*.1));
+ let X=x+base*(.055*Math.sin(v*5.5+u*2.1+t*.14));
+ let dx=X-px,dy=Y-py,r=Math.hypot(dx,dy)+.01,R=base*.31;
+ let f=Math.exp(-r*r/(R*R))*power, a=.48*f, stretch=base*.106*f;
+ X=px+dx*Math.cos(a)-dy*Math.sin(a)+dx/r*stretch;
+ Y=py+dx*Math.sin(a)+dy*Math.cos(a)+dy/r*stretch;
+ for(const p of pulses){let age=(ms-p.t)/1000,xx=X-p.x,yy=Y-p.y,rr=Math.hypot(xx,yy)+.01;let z=(rr-age*base*.62)/(base*.055);let k=Math.sin(z*2.3)*Math.exp(-z*z)*base*.025*Math.max(0,1-age/1.8);X+=xx/rr*k;Y+=yy/rr*k;}
+ return [X,Y,f];
+}
+function frame(ms){
+ raf=0;if(document.hidden)return;
+ if(!reduce&&coarse&&lastDraw&&ms-lastDraw<30){schedule();return;}lastDraw=ms;
+ let dt=Math.min(50,ms-last||16);last=ms;let t=reduce?0:ms*.001;
+ if(!active){tx=w*(.48+.19*Math.sin(t*.18));ty=h*(.49+.17*Math.cos(t*.24));}
+ let a=1-Math.exp(-dt/125);px+=(tx-px)*a;py+=(ty-py)*a;power=reduce?0:power+((active?1:.19)-power)*a*.6;
+ pulses=pulses.filter(p=>ms-p.t<1800);
+ ctx.fillStyle='#050608';ctx.fillRect(0,0,w,h);
+ let g=ctx.createRadialGradient(w*.5,h*.5,0,w*.5,h*.5,Math.hypot(w,h)*.68);g.addColorStop(0,'#171a1b');g.addColorStop(.52,'#090c10');g.addColorStop(1,'#030405');ctx.fillStyle=g;ctx.fillRect(0,0,w,h);
+ let count=Math.min(190,Math.max(92,Math.round(h/5.5))),step=h/count, dx=Math.max(5,w/230);
+ for(let i=-Math.ceil(count*.26);i<count*1.27;i++){
+  let y=i*step, k=i/count, band=.5+.5*Math.sin(k*27+Math.sin(k*13+t*.1)*1.4), bright=Math.pow(band,5);
+  let grad=ctx.createLinearGradient(0,0,w,h*.23);
+  grad.addColorStop(0,`rgba(66,82,88,${.12+bright*.13})`);
+  grad.addColorStop(.30,`rgba(141,161,160,${.17+bright*.27})`);
+  grad.addColorStop(.55,`rgba(220,209,177,${.16+bright*.43})`);
+  grad.addColorStop(.79,`rgba(108,140,147,${.15+bright*.25})`);
+  grad.addColorStop(1,`rgba(59,75,90,${.07+bright*.14})`);
+  ctx.strokeStyle=grad;ctx.lineWidth=.42+bright*.67;ctx.beginPath();
+  for(let x=-base*.24;x<=w+base*.24;x+=dx){let p=point(x,y,t,ms);if(x===-base*.24)ctx.moveTo(p[0],p[1]);else ctx.lineTo(p[0],p[1]);}
+  ctx.stroke();
+ }
+ // A tiny, moving specular accent traces the woven surface, not the cursor itself.
+ if(!reduce){ctx.globalCompositeOperation='screen';for(let j=0;j<16;j++){let k=(j*0.61803398875)%1,xx=((j*.197+t*.009)%1)*w,yy=k*h,p=point(xx,yy,t,ms);let r=2.3+1.5*Math.sin(j*3.1+t*.3);let q=ctx.createRadialGradient(p[0],p[1],0,p[0],p[1],Math.max(1,r));q.addColorStop(0,'rgba(225,221,190,.45)');q.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=q;ctx.fillRect(p[0]-4,p[1]-4,8,8);}ctx.globalCompositeOperation='source-over';}
+ let v=ctx.createRadialGradient(w*.5,h*.49,base*.23,w*.5,h*.49,Math.hypot(w,h)*.65);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.52)');ctx.fillStyle=v;ctx.fillRect(0,0,w,h);
+ ctx.globalAlpha=.28;ctx.fillStyle=ctx.createPattern(grain,'repeat');ctx.fillRect(0,0,w,h);ctx.globalAlpha=1;
+ if(!reduce)schedule();
+}
+schedule();
+})();
+</script>
+</body></html>
